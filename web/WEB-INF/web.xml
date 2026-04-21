@@ -6,6 +6,7 @@
 
     <servlet>
 <!--        给这个 Servlet 起一个“别名”-->
+<!--        一个servlet-name可对应多个servlet-mapping、url-pattern-->
         <servlet-name>userServlet</servlet-name>
 <!--        指定真正的 Java 类-->
         <servlet-class>com.test.servelt.UserServlet</servlet-class>
@@ -15,6 +16,15 @@
 <!--        对应上面 servlet 的名字（必须完全一致）-->
         <servlet-name>userServlet</servlet-name>
 <!--        浏览器访问路径-->
+
+<!--        url-pattern设置方式
+            1.精确匹配
+            2.模糊匹配 *在哪里哪里就是模糊的
+            /   匹配全部，不含jsp，因为/满足条件会匹配com.test.servelt.UserServlet，请求jsp不包含在内，单独显示
+            /*  匹配全部，包含jsp，因为/满足条件会匹配com.test.servelt.UserServlet，且jsp也包含在内，请求不到
+            /a/*匹配前缀，后缀模糊
+            *.action匹配后缀
+-->
         <url-pattern>/userServlet</url-pattern>
     </servlet-mapping>
 </web-app>
