@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+         version="4.0">
+
+    <servlet>
+<!--        给这个 Servlet 起一个“别名”-->
+        <servlet-name>userServlet</servlet-name>
+<!--        指定真正的 Java 类-->
+        <servlet-class>com.test.servelt.UserServlet</servlet-class>
+    </servlet>
+<!--    用来“绑定访问路径”-->
+    <servlet-mapping>
+<!--        对应上面 servlet 的名字（必须完全一致）-->
+        <servlet-name>userServlet</servlet-name>
+<!--        浏览器访问路径-->
+        <url-pattern>/userServlet</url-pattern>
+    </servlet-mapping>
+</web-app>
